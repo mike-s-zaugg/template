@@ -1,0 +1,39 @@
+---
+// Hier definieren wir, welche Texte von außen kommen sollen
+const { brandName = "Mein Projekt", buttonText = "Login" } = Astro.props;
+---
+
+<nav class="navbar navbar-expand-lg shadow-sm rounded-pill">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">{brandName}</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Features</a>
+                </li>
+                <li class="nav-item ms-lg-3">
+                    <button class="btn btn-outline-primary">{buttonText}</button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<style>
+    .navbar-brand {
+        letter-spacing: -0.5px;
+    }
+    .shadow-inset {
+        box-shadow:
+                inset 0 10px 20px rgba(0, 0, 0, 0.3),  /* Dunkler Schatten oben */
+                inset 0 -5px 10px rgba(255, 255, 255, 0.1); /* Leichte Aufhellung unten */
+    }
+</style>

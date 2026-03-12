@@ -1,0 +1,60 @@
+---
+const {
+    title = "The Future of Web Development",
+    author = "Jane Doe",
+    date = "Mar 10, 2026",
+    category = "Technology",
+    image = "https://via.placeholder.com/1200x600",
+    content = `
+        <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor.</p>
+        <p>Cra s elementum ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod non, mi. Proin porttitor, orci nec nonummy molestie, enim est eleifend mi, non fermentum diam nisl sit amet erat. Duis semper. Duis arcu massa, scelerisque vitae, consequat in, pretium a, enim. Pellentesque congue. Ut in risus volutpat libero pharetra tempor. Cras vestibulum bibendum augue. Praesent egestas leo in pede. Praesent blandit odio eu enim. Pellentesque sed dui ut augue blandit sodales. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Aliquam nibh.</p>
+        <h3>A New Era</h3>
+        <p>Maecenas homare nonummy, est et possim, neque est, eaque dicta fuisset, est idque oportere. Qui id enim omittam, ex pri quodsi everti. Invidunt constituam ne has, an his quis cetero. Est liberavisse conclusionemque an, an esse malis usu. Has minim delectus et, ex mei malorum imperdiet.</p>
+        <blockquote class="blockquote fst-italic">"The web as I envisaged it, we have not seen it yet. The future is still so much bigger than the past." - Tim Berners-Lee</blockquote>
+        <p>Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Nullam id dolor id nibh ultricies vehicula ut id elit. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.</p>
+    `
+} = Astro.props;
+---
+
+<section class="py-5" id="article-detail">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Article Header -->
+                <header class="mb-4">
+                    <a href="#" class="badge bg-primary text-decoration-none mb-2">{category}</a>
+                    <h1 class="fw-bolder mb-1 display-5">{title}</h1>
+                    <div class="text-muted fst-italic mb-2">Posted on {date} by {author}</div>
+                </header>
+
+                <!-- Preview image figure-->
+                <figure class="mb-4">
+                    <img class="img-fluid rounded" src={image} alt={title} />
+                </figure>
+
+                <!-- Post content-->
+                <article class="mb-5" set:html={content} />
+
+                <!-- Comments section (placeholder) -->
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title">Comments</h5>
+                        <p class="card-text">Comments are coming soon!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .blockquote {
+        border-left: .25rem solid var(--bs-primary);
+        padding-left: 1rem;
+    }
+    article img {
+        max-width: 100%;
+        height: auto;
+        border-radius: .25rem;
+    }
+</style>

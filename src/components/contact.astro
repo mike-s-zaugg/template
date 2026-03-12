@@ -1,0 +1,52 @@
+---
+const {
+    title = "Get In Touch",
+    subtitle = "Have a question or want to work together? Fill out the form below.",
+    // IMPORTANT: For this form to work, you need to set up a form handling service.
+    // The default action URL points to Formspree.io, a popular service for this.
+    // 1. Create an account on Formspree.io
+    // 2. Create a new form and get your unique URL.
+    // 3. Replace "YOUR_UNIQUE_ID" with your actual Formspree form ID.
+    formAction = "https://formspree.io/f/YOUR_UNIQUE_ID"
+} = Astro.props;
+---
+
+<section class="py-5" id="contact">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="text-center mb-5">
+                    <h2 class="display-5">{title}</h2>
+                    <p class="lead text-muted">{subtitle}</p>
+                </div>
+
+                <form action={formAction} method="POST">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="name" name="name" placeholder="Your Name" required>
+                                <label for="name">Your Name</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+                                <label for="email">Email address</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-floating">
+                                <textarea class="form-control" id="message" name="message" placeholder="Leave a message here" style="height: 150px" required></textarea>
+                                <label for="message">Message</label>
+                            </div>
+                        </div>
+                        <div class="col-12 text-center">
+                            <button type="submit" class="btn btn-primary btn-lg px-5">Send Message</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</section>

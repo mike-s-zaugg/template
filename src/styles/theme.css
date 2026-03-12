@@ -1,0 +1,53 @@
+/*
+  ================================================================================
+  YOUR THEME FILE
+  ================================================================================
+  This is the central place to control the look and feel of your website.
+  You can change brand colors, fonts, and other global styles here.
+*/
+
+:root {
+  /* 1. Brand Colors 
+     You can generate new RGB values using an online converter when you change the hex code.
+     Example: https://rgbacolorpicker.com/hex-to-rgba
+  */
+  --bs-primary: #5e35b1; /* A deep purple */
+  --bs-primary-rgb: 94, 53, 177;
+
+  --bs-secondary: #b0b3b6; /* Default gray */
+  --bs-secondary-rgb: 108, 117, 125;
+  
+  /* Example of how to change the background of a component that uses a subtle primary color */
+  --bs-primary-bg-subtle: #aea9bb;
+  --bs-primary-border-subtle: #c7badf;
+
+
+  /* 2. Body & Background Colors */
+  --bs-body-bg: #fdfdfd; /* A very light, almost white background */
+  --bs-body-color: #020202;
+
+
+  /* 3. Typography 
+     Define the font families for your project here.
+  */
+  --font-family-headings: "Libre Baskerville", serif;
+  --font-family-base: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+}
+
+
+/*
+  ================================================================================
+  GLOBAL STYLE RULES
+  ================================================================================
+  These rules apply the variables defined above.
+*/
+
+body {
+  font-family: var(--font-family-base);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-headings);
+}
+
+/* You can add other global style overrides below */

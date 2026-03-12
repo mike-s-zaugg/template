@@ -1,0 +1,82 @@
+---
+const {
+    title = "Willkommen",
+    subtitle,
+    bgImage,
+    bgVideo,
+    buttonText,
+    buttonLink = "#"
+} = Astro.props;
+---
+
+<section class="hero-container rounded-5 shadow-inset">
+    <div class="hero-media">
+        {bgVideo ? (
+                <video src={bgVideo} autoplay loop muted playsinline class="media-obj"></video>
+        ) : bgImage ? (
+                <img src={bgImage} alt={title} class="media-obj" />
+        ) : (
+                <div class="media-obj bg-dark"></div>
+        )}
+        <div class="hero-overlay"></div>
+    </div>
+
+    <div class="container h-100">
+        <div class="row justify-content-center text-center content-position">
+            <div class="col-lg-8 text-black">
+                <h1 class="display-3 mb-3">{title}</h1>
+                {subtitle && <p class="lead mb-4">{subtitle}</p>}
+
+                {buttonText && (
+                        <a href={buttonLink} class="btn btn-primary btn-lg px-5 shadow">
+                            {buttonText}
+                        </a>
+                )}
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero-container {
+        width: 80vw;
+        position: relative;
+        height: 70vh;
+        min-height: 500px;
+        overflow: hidden;
+        margin: 2rem auto;
+    }
+
+    .content-position {
+        padding-top: 12vh;
+    }
+
+    .hero-media {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+    }
+
+    .media-obj {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .shadow-inset {
+         box-shadow:
+                 inset 0 10px 20px rgba(0, 0, 0, 0.3),  /* Dunkler Schatten oben */
+                 inset 0 -5px 10px rgba(255, 255, 255, 0.1); /* Leichte Aufhellung unten */
+     }
+</style>

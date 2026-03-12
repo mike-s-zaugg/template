@@ -1,0 +1,108 @@
+---
+const {
+    title = "Our Team",
+    subtitle = "Meet the talented people behind our success.",
+    members = [
+        {
+            image: "https://via.placeholder.com/200x200",
+            name: "Michael Scott",
+            role: "Regional Manager",
+            social: [
+                { icon: "bi-twitter", href: "#" },
+                { icon: "bi-linkedin", href: "#" },
+                { icon: "bi-github", href: "#" }
+            ]
+        },
+        {
+            image: "https://via.placeholder.com/200x200",
+            name: "Dwight Schrute",
+            role: "Assistant to the Regional Manager",
+            social: [
+                { icon: "bi-twitter", href: "#" },
+                { icon: "bi-linkedin", href: "#" }
+            ]
+        },
+        {
+            image: "https://via.placeholder.com/200x200",
+            name: "Pam Beesly",
+            role: "Office Administrator",
+            social: [
+                { icon: "bi-twitter", href: "#" },
+                { icon: "bi-dribbble", href: "#" }
+            ]
+        },
+         {
+            image: "https://via.placeholder.com/200x200",
+            name: "Jim Halpert",
+            role: "Sales Representative",
+            social: [
+                { icon: "bi-twitter", href: "#" },
+                { icon: "bi-linkedin", href: "#" }
+            ]
+        }
+    ]
+} = Astro.props;
+---
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<section class="py-5" id="team">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="display-5">{title}</h2>
+                {subtitle && <p class="lead text-muted">{subtitle}</p>}
+            </div>
+        </div>
+        <div class="row g-4 justify-content-center">
+            {members.map(member => (
+                <div class="col-lg-3 col-md-6 d-flex">
+                    <div class="team-card text-center">
+                        <img src={member.image} alt={member.name} class="team-img rounded-circle mb-3">
+                        <h5 class="mb-0">{member.name}</h5>
+                        <small class="text-muted">{member.role}</small>
+                        <div class="social-links mt-3">
+                            {member.social.map(link => (
+                                <a href={link.href} class="social-icon"><i class={`bi ${link.icon}`}></i></a>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .team-card {
+        width: 100%;
+        padding: 2rem 1rem;
+        border-radius: .75rem;
+        background-color: #fff;
+        border: 1px solid #e9ecef;
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+    .team-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+    }
+    .team-img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border: 3px solid white;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+    }
+    .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+    }
+    .social-icon {
+        color: var(--bs-primary);
+        font-size: 1.25rem;
+        transition: color 0.2s;
+    }
+    .social-icon:hover {
+        color: var(--bs-dark);
+    }
+</style>

@@ -1,0 +1,132 @@
+---
+const {
+    title = "Our Portfolio",
+    subtitle = "Check out some of our recent work.",
+    items = [
+        { image: "https://via.placeholder.com/600x400", title: "Project Alpha", category: "Web Design" },
+        { image: "https://via.placeholder.com/600x400", title: "Project Beta", category: "Branding" },
+        { image: "https://via.placeholder.com/600x400", title: "Project Gamma", category: "Web Development" },
+        { image: "https://via.placeholder.com/600x400", title: "Project Delta", category: "Web Design" },
+        { image: "https://via.placeholder.com/600x400", title: "Project Epsilon", category: "Branding" },
+        { image: "https://via.placeholder.com/600x400", title: "Project Zeta", category: "Marketing" }
+    ],
+    filters = ["All", "Web Design", "Web Development", "Branding", "Marketing"]
+} = Astro.props;
+---
+
+<section class="py-5" id="portfolio">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="display-5">{title}</h2>
+                {subtitle && <p class="lead text-muted">{subtitle}</p>}
+            </div>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div id="portfolio-filters" class="row justify-content-center mb-4">
+            <div class="col-auto">
+                {filters.map((filter, index) => (
+                    <button
+                        type="button"
+                        class={`btn btn-outline-primary btn-sm m-1 ${index === 0 ? 'active' : ''}`}
+                        data-filter={filter.toLowerCase().replace(' ', '-')}
+                    >
+                        {filter}
+                    </button>
+                ))}
+            </div>
+        </div>
+
+        <!-- Portfolio Grid -->
+        <div class="row g-4 portfolio-container">
+            {items.map(item => (
+                <div class={`col-lg-4 col-md-6 portfolio-item`} data-category={item.category.toLowerCase().replace(' ', '-')}>
+                    <div class="portfolio-wrap">
+                        <img src={item.image} class="img-fluid" alt={item.title}>
+                        <div class="portfolio-info">
+                            <h4>{item.title}</h4>
+                            <p>{item.category}</p>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const filterContainer = document.querySelector('#portfolio-filters');
+    if (!filterContainer) return;
+
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+    filterContainer.addEventListener('click', (e) => {
+        if (e.target.matches('button')) {
+            // Update active button state
+            filterContainer.querySelector('.active').classList.remove('active');
+            e.target.classList.add('active');
+
+            const filterValue = e.target.getAttribute('data-filter');
+
+            portfolioItems.forEach(item => {
+                const itemCategory = item.getAttribute('data-category');
+                if (filterValue === 'all' || filterValue === itemCategory) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    });
+});
+</script>
+
+
+<style>
+    .portfolio-wrap {
+        position: relative;
+        overflow: hidden;
+        border-radius: .75rem;
+    }
+
+    .portfolio-wrap img {
+        transition: transform 0.3s ease;
+    }
+
+    .portfolio-wrap:hover img {
+        transform: scale(1.1);
+    }
+
+    .portfolio-info {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 1rem;
+        text-align: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .portfolio-wrap:hover .portfolio-info {
+        opacity: 1;
+    }
+
+    .portfolio-info h4 {
+        margin-bottom: 0.25rem;
+    }
+
+    .portfolio-info p {
+        margin-bottom: 0;
+        font-size: 0.9rem;
+    }
+
+    /* Simple fade animation for items (requires more JS to be perfect with layout shifts) */
+    .portfolio-item {
+        transition: opacity 0.3s ease-in-out;
+    }
+</style>

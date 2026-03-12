@@ -1,0 +1,69 @@
+---
+const {
+    brandName = "AstroBuild",
+    copyrightYear = new Date().getFullYear(),
+    socialLinks = [
+        { name: "Twitter", url: "#", icon: "bi-twitter" },
+        { name: "Facebook", url: "#", icon: "bi-facebook" },
+        { name: "Instagram", url: "#", icon: "bi-instagram" }
+    ],
+    linkSections = [
+        {
+            title: "Links",
+            links: [
+                { text: "Home", url: "#" },
+                { text: "Features", url: "#" },
+                { text: "Pricing", url: "#" },
+            ]
+        },
+        {
+            title: "Legal",
+            links: [
+                { text: "Privacy Policy", url: "#" },
+                { text: "Terms of Service", url: "#" },
+            ]
+        }
+    ]
+} = Astro.props;
+---
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<footer class="py-5 mt-5 border-top bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 mb-4">
+                <a href="/" class="d-flex align-items-center mb-3 text-decoration-none">
+                    <span class="fs-4 fw-bold">{brandName}</span>
+                </a>
+                <p class="text-muted">&copy; {copyrightYear}</p>
+                <ul class="list-unstyled d-flex">
+                    {socialLinks.map(link => (
+                        <li class="me-3">
+                            <a href={link.url} class="text-muted">
+                                <i class={`bi ${link.icon} fs-5`}></i>
+                                <span class="visually-hidden">{link.name}</span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+
+            <div class="col-lg-6 offset-lg-3">
+                <div class="row">
+                    {linkSections.map(section => (
+                        <div class="col-md-4 mb-3">
+                            <h5 class="mb-3">{section.title}</h5>
+                            <ul class="nav flex-column">
+                                {section.links.map(link => (
+                                    <li class="nav-item mb-2">
+                                        <a href={link.url} class="nav-link p-0 text-muted">{link.text}</a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>

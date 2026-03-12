@@ -1,0 +1,68 @@
+---
+// src/components/Card.astro
+const {
+    class: className, // Allow passing additional classes
+    shadow = 'sm', // sm, md, lg, none
+    padding = 'md', // sm, md, lg
+    border = true,
+} = Astro.props;
+
+const shadowClasses = {
+    sm: 'shadow-sm',
+    md: 'shadow',
+    lg: 'shadow-lg',
+    none: ''
+};
+
+const paddingClasses = {
+    sm: 'p-3',
+    md: 'p-4',
+    lg: 'p-5'
+};
+---
+<div class:list={[
+    "card",
+    className,
+    shadowClasses[shadow],
+    paddingClasses[padding],
+    { 'border-0': !border }
+]}>
+    <slot name="image" />
+    <div class="card-header" data-slot-empty={Astro.slots.has('header') ? undefined : ''}>
+        <slot name="header" />
+    </div>
+    <div class="card-body">
+        <slot /> <!-- Default slot for main content -->
+    </div>
+    <div class="card-footer" data-slot-empty={Astro.slots.has('footer') ? undefined : ''}>
+        <slot name="footer" />
+    </div>
+</div>
+
+<style>
+    .card {
+        /* Base card styles */
+        border-radius: .75rem;
+        background-color: #fff;
+        height: 100%; /* Make card fill its container height */
+        display: flex;
+        flex-direction: column;
+    }
+    .card-body {
+        flex-grow: 1; /* Ensure body takes available space */
+    }
+    .card-header, .card-footer {
+        background-color: transparent;
+        border-color: #e9ecef;
+    }
+    /* Hide empty slots */
+    [data-slot-empty] {
+        display: none;
+    }
+    /* Style for slotted images */
+    :global(.card > img[slot="image"]) {
+        border-top-left-radius: .75rem;
+        border-top-right-radius: .75rem;
+        object-fit: cover;
+    }
+</style>

@@ -1,0 +1,147 @@
+---
+const {
+    title = "Our Pricing",
+    subtitle = "Simple, transparent pricing for teams of all sizes.",
+    plans = [
+        {
+            name: "Basic",
+            price: "$19",
+            frequency: "/month",
+            features: [
+                "10 projects",
+                "Basic analytics",
+                "Limited support",
+                "1GB storage"
+            ],
+            buttonText: "Choose Basic",
+            buttonLink: "#",
+            highlight: false
+        },
+        {
+            name: "Pro",
+            price: "$49",
+            frequency: "/month",
+            features: [
+                "Unlimited projects",
+                "Advanced analytics",
+                "Priority email support",
+                "25GB storage"
+            ],
+            buttonText: "Choose Pro",
+            buttonLink: "#",
+            highlight: true
+        },
+        {
+            name: "Enterprise",
+            price: "Contact Us",
+            frequency: "",
+            features: [
+                "Everything in Pro",
+                "Dedicated account manager",
+                "24/7 phone support",
+                "Custom integrations"
+            ],
+            buttonText: "Contact Sales",
+            buttonLink: "#",
+            highlight: false
+        }
+    ]
+} = Astro.props;
+---
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<section class="py-5" id="pricing">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="display-5">{title}</h2>
+                <p class="lead text-muted">{subtitle}</p>
+            </div>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            {plans.map(plan => (
+                <div class="col-lg-4 d-flex">
+                    <div class={`pricing-card ${plan.highlight ? 'highlighted' : ''}`}>
+                        {plan.highlight && <div class="highlight-badge">Most Popular</div>}
+                        <div class="card-body">
+                            <h3 class="card-title">{plan.name}</h3>
+                            <div class="price">
+                                <span class="price-value">{plan.price}</span>
+                                <span class="price-frequency text-muted">{plan.frequency}</span>
+                            </div>
+                            <ul class="list-unstyled my-4">
+                                {plan.features.map(feature => (
+                                    <li class="mb-3 d-flex">
+                                        <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                        <span>{feature}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <a href={plan.buttonLink} class={`btn ${plan.highlight ? 'btn-primary' : 'btn-outline-primary'} btn-lg w-100`}>
+                                {plan.buttonText}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .pricing-card {
+        background-color: white;
+        border: 1px solid #e9ecef;
+        border-radius: .75rem;
+        width: 100%;
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .pricing-card .card-body {
+        padding: 2.5rem;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .pricing-card.highlighted {
+        border-color: var(--bs-primary);
+        border-width: 2px;
+    }
+
+    .pricing-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+    }
+    
+    .price {
+        margin-bottom: 1.5rem;
+    }
+
+    .price .price-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+    }
+    
+    .pricing-card ul {
+        flex-grow: 1;
+    }
+
+    .highlight-badge {
+        position: absolute;
+        top: 1.5rem;
+        right: -4rem;
+        transform: rotate(45deg);
+        background-color: var(--bs-primary);
+        color: white;
+        padding: 0.25rem 4rem;
+        font-size: 0.8rem;
+        font-weight: bold;
+        text-align: center;
+    }
+</style>

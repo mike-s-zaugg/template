@@ -1,0 +1,69 @@
+---
+const {
+    title = "Unsere Features",
+    subtitle,
+    features = [
+        {
+            icon: "bi-window-split",
+            title: "Modular & Responsive",
+            description: "Built with Bootstrap 5, all components are responsive out of the box."
+        },
+        {
+            icon: "bi-stars",
+            title: "Astro-Powered",
+            description: "Enjoy the speed and simplicity of a modern Astro static site."
+        },
+        {
+            icon: "bi-palette-fill",
+            title: "Easily Customizable",
+            description: "Change props and styles to fit your brand. The code is yours to modify."
+        }
+    ]
+} = Astro.props;
+---
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<section class="py-5" id="features">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="display-5">{title}</h2>
+                {subtitle && <p class="lead text-muted">{subtitle}</p>}
+            </div>
+        </div>
+        <div class="row g-4">
+            {features.map(feature => (
+                <div class="col-lg-4 d-flex">
+                    <div class="feature-card">
+                        <i class={`feature-icon bi ${feature.icon}`}></i>
+                        <h4 class="mb-2">{feature.title}</h4>
+                        <p class="text-muted small">{feature.description}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .feature-card {
+        background-color: white;
+        border: 1px solid #e9ecef;
+        border-radius: .75rem;
+        padding: 2rem;
+        width: 100%;
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+    }
+
+    .feature-icon {
+        font-size: 2.5rem;
+        color: var(--bs-primary);
+        margin-bottom: 1rem;
+        display: block;
+    }
+</style>
